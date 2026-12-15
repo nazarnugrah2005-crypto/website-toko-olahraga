@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi Penjualan - Serang Sport Station</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body data-page="transaksi">
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="logo-badge">SPORT</span>
+        <div>
+          <h1>Serang Sport Station</h1>
+          <p class="subtitle">Sistem Manajemen Stok & Penjualan</p>
+        </div>
+      </div>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="index.html">Dashboard & Laporan</a></li>
+          <li><a href="produk.html">Produk & Stok</a></li>
+          <li><a href="transaksi.html" class="active">Transaksi Kasir</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container two-col-layout">
+    <!-- Form Tambah Item ke Keranjang -->
+    <section class="card">
+      <h2>Pilih Perlengkapan Olahraga</h2>
+      <form id="formTambahKeranjang" novalidate>
+        <div class="form-group">
+          <label for="pilihProduk">Produk Tersedia *</label>
+          <select id="pilihProduk" required>
+            <option value="">-- Pilih Produk --</option>
+          </select>
+          <small class="error-msg" id="errPilihProduk"></small>
+        </div>
+
+        <div class="product-preview" id="previewProdukBox">
+          <p>Silakan pilih produk untuk melihat harga dan sisa stok.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="jumlahBeli">Jumlah Beli *</label>
+          <input type="number" id="jumlahBeli" min="1" value="1" required>
+          <small class="error-msg" id="errJumlahBeli"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">+ Tambah ke Keranjang</button>
+      </form>
+    </section>
+
+    <!-- Keranjang & Pembayaran -->
+    <section class="card">
+      <div class="section-header">
+        <h2>Keranjang Belanja</h2>
+        <button type="button" id="btnKosongkanKeranjang" class="btn btn-outline-danger btn-sm">Kosongkan</button>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Harga</th>
+              <th>Qty</th>
+              <th>Subtotal</th>
+              <th>Hapus</th>
+            </tr>
+          </thead>
+          <tbody id="tabelKeranjangBody"></tbody>
+        </table>
+      </div>
+
+      <div class="checkout-box">
+        <div class="total-row">
+          <span>Total Belanja:</span>
+          <strong id="grandTotalText">Rp 0</strong>
+        </div>
+
+        <form id="formCheckout" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="namaPembeli">Nama Pelanggan *</label>
+              <input type="text" id="namaPembeli" placeholder="Nama pembeli / Umum" required>
+              <small class="error-msg" id="errNamaPembeli"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="metodeBayar">Metode Pembayaran *</label>
+              <select id="metodeBayar" required>
+                <option value="Tunai">Tunai</option>
+                <option value="QRIS">QRIS</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="uangBayar">Nominal Bayar (Rp) *</label>
+              <input type="number" id="uangBayar" min="0" placeholder="Masukkan uang bayar" required>
+              <small class="error-msg" id="errUangBayar"></small>
+            </div>
+
+            <div class="form-group">
+              <label>Kembalian</label>
+              <div class="kembalian-display" id="kembalianText">Rp 0</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success btn-block">Proses & Simpan Transaksi</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Struk Transaksi (jQuery) -->
+  <div id="modalStruk" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <h3>Transaksi Berhasil Disimpan!</h3>
+      <div id="isiStruk"></div>
+      <div class="modal-actions">
+        <button type="button" id="btnTutupStruk" class="btn btn-primary">Selesai</button>
+        <a href="index.html" class="btn btn-outline">Lihat Laporan</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Serang Sport Station &mdash; Project UAS Pemrograman Web 1 (Absen 21)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

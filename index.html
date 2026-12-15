@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard & Laporan - Serang Sport Station</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body data-page="dashboard">
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="logo-badge">SPORT</span>
+        <div>
+          <h1>Serang Sport Station</h1>
+          <p class="subtitle">Sistem Manajemen Stok & Penjualan</p>
+        </div>
+      </div>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Dashboard & Laporan</a></li>
+          <li><a href="produk.html">Produk & Stok</a></li>
+          <li><a href="transaksi.html">Transaksi Kasir</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ringkasan Statistik -->
+    <section aria-labelledby="ringkasan-title" class="section-block">
+      <div class="section-header">
+        <h2 id="ringkasan-title">Ringkasan Toko & Penjualan</h2>
+        <button id="btnResetDemo" class="btn btn-outline-danger" type="button">Reset Data Demo</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Total Jenis Produk</span>
+          <strong class="stat-value" id="statTotalProduk">0</strong>
+          <small class="stat-note">Item terdaftar di katalog</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Total Stok Tersedia</span>
+          <strong class="stat-value" id="statTotalStok">0</strong>
+          <small class="stat-note">Unit perlengkapan siap jual</small>
+        </article>
+        <article class="stat-card warning">
+          <span class="stat-label">Stok Menipis (&lt; 5)</span>
+          <strong class="stat-value" id="statStokMenipis">0</strong>
+          <small class="stat-note">Perlu segera restock</small>
+        </article>
+        <article class="stat-card success">
+          <span class="stat-label">Total Pendapatan</span>
+          <strong class="stat-value" id="statTotalPendapatan">Rp 0</strong>
+          <small class="stat-note" id="statJumlahTransaksi">Dari 0 transaksi</small>
+        </article>
+      </div>
+    </section>
+
+    <!-- Peringatan Stok Menipis -->
+    <section aria-labelledby="stok-warning-title" class="section-block card">
+      <h2 id="stok-warning-title">Peringatan Stok Menipis</h2>
+      <div id="lowStockContainer" class="low-stock-list"></div>
+    </section>
+
+    <!-- Laporan Penjualan -->
+    <section aria-labelledby="laporan-title" class="section-block card">
+      <div class="section-header">
+        <h2 id="laporan-title">Laporan Riwayat Penjualan</h2>
+        <div class="filter-bar">
+          <input type="text" id="searchLaporan" placeholder="Cari invoice atau nama pembeli..." aria-label="Cari transaksi">
+          <select id="filterMetode" aria-label="Filter metode pembayaran">
+            <option value="">Semua Metode Bayar</option>
+            <option value="Tunai">Tunai</option>
+            <option value="QRIS">QRIS</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>No. Invoice</th>
+              <th>Tanggal</th>
+              <th>Pembeli</th>
+              <th>Detail Barang</th>
+              <th>Metode</th>
+              <th>Total Bayar</th>
+            </tr>
+          </thead>
+          <tbody id="tabelLaporanBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Serang Sport Station &mdash; Project UAS Pemrograman Web 1 (Absen 21)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Produk & Stok - Serang Sport Station</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body data-page="produk">
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="logo-badge">SPORT</span>
+        <div>
+          <h1>Serang Sport Station</h1>
+          <p class="subtitle">Sistem Manajemen Stok & Penjualan</p>
+        </div>
+      </div>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="index.html">Dashboard & Laporan</a></li>
+          <li><a href="produk.html" class="active">Produk & Stok</a></li>
+          <li><a href="transaksi.html">Transaksi Kasir</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container two-col-layout">
+    <!-- Form Tambah Produk -->
+    <aside class="card">
+      <h2>Tambah Produk Olahraga</h2>
+      <form id="formProduk" novalidate>
+        <div class="form-group">
+          <label for="kodeProduk">Kode SKU *</label>
+          <input type="text" id="kodeProduk" placeholder="Contoh: SPT-006" required>
+          <small class="error-msg" id="errKode"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="namaProduk">Nama Perlengkapan *</label>
+          <input type="text" id="namaProduk" placeholder="Contoh: Sepatu Futsal Ortuseight" required>
+          <small class="error-msg" id="errNama"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="kategoriProduk">Kategori *</label>
+          <select id="kategoriProduk" required>
+            <option value="">-- Pilih Kategori --</option>
+            <option value="Sepatu Olahraga">Sepatu Olahraga</option>
+            <option value="Raket & Badminton">Raket & Badminton</option>
+            <option value="Bola & Tim">Bola & Tim</option>
+            <option value="Jersey & Pakaian">Jersey & Pakaian</option>
+            <option value="Aksesoris Fitness">Aksesoris Fitness</option>
+          </select>
+          <small class="error-msg" id="errKategori"></small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hargaProduk">Harga Satuan (Rp) *</label>
+            <input type="number" id="hargaProduk" min="1000" step="500" placeholder="250000" required>
+            <small class="error-msg" id="errHarga"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="stokProduk">Stok Awal *</label>
+            <input type="number" id="stokProduk" min="0" placeholder="10" required>
+            <small class="error-msg" id="errStok"></small>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Simpan Produk</button>
+      </form>
+    </aside>
+
+    <!-- Daftar Katalog & Kelola Stok -->
+    <section class="card">
+      <div class="section-header">
+        <h2>Daftar Stok Perlengkapan</h2>
+        <div class="filter-bar">
+          <input type="text" id="searchProduk" placeholder="Cari nama atau kode..." aria-label="Cari produk">
+          <select id="filterKategoriProduk" aria-label="Filter kategori produk">
+            <option value="">Semua Kategori</option>
+            <option value="Sepatu Olahraga">Sepatu Olahraga</option>
+            <option value="Raket & Badminton">Raket & Badminton</option>
+            <option value="Bola & Tim">Bola & Tim</option>
+            <option value="Jersey & Pakaian">Jersey & Pakaian</option>
+            <option value="Aksesoris Fitness">Aksesoris Fitness</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Nama Produk</th>
+              <th>Kategori</th>
+              <th>Harga</th>
+              <th>Stok</th>
+              <th>Aksi Stok / Hapus</th>
+            </tr>
+          </thead>
+          <tbody id="tabelProdukBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Serang Sport Station &mdash; Project UAS Pemrograman Web 1 (Absen 21)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
